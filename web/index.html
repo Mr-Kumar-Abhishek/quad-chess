@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Quad-Chess — 4-Player 160-Square Chess (Rust + WASM)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">♚</span>
+      <div>
+        <h1>Quad-Chess</h1>
+        <p class="subtitle">4-Player 160-Square Chess · Rust <code>no_std</code> + WebAssembly</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="docs.html?doc=GDD">GDD</a>
+      <a href="docs.html?doc=SDLC">SDLC</a>
+      <a href="docs.html?doc=AGILE-SPRINTS">Agile Sprints</a>
+      <a href="docs.html?doc=COCOMO">COCOMO II</a>
+      <a href="https://github.com/Mr-Kumar-Abhishek/quad-chess" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section class="board-panel">
+      <div class="turn-banner" id="turnBanner">Loading WebAssembly engine…</div>
+      <div class="board-wrap">
+        <svg id="boardSvg" viewBox="0 0 560 560" role="img" aria-label="160-square 4-player cross chess board"></svg>
+      </div>
+      <div class="seat-legend">
+        <span class="badge red" id="badge0">Red</span>
+        <span class="badge blue" id="badge1">Blue</span>
+        <span class="badge yellow" id="badge2">Yellow</span>
+        <span class="badge green" id="badge3">Green</span>
+        <button id="btnRotate" class="btn small" type="button" title="Rotate board 90°">↻ Rotate</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h2>4-Player PvP Link</h2>
+        <p class="hint">Create a room to invite Blue, Yellow, and Green via live WebRTC P2P links, or share async turn links.</p>
+        <div class="btn-row">
+          <button id="btnCreateRoom" class="btn primary">Create PvP Room</button>
+          <button id="btnHotseat" class="btn">Local Hotseat</button>
+        </div>
+        <div id="pvpInfo" class="pvp-info hidden">
+          <div class="kv"><span>Room</span><code id="roomCode">—</code></div>
+          <div class="kv"><span>Your Seat</span><strong id="seatLabel">Host (Red)</strong></div>
+          <div class="kv"><span>Peer Status</span><span id="peerStatus">Initializing…</span></div>
+          <div class="invite-group">
+            <label>Invite Blue (Player 2)</label>
+            <div class="copy-row">
+              <input id="linkBlue" type="text" readonly />
+              <button class="btn small" data-copy="linkBlue">Copy</button>
+            </div>
+            <label>Invite Yellow (Player 3)</label>
+            <div class="copy-row">
+              <input id="linkYellow" type="text" readonly />
+              <button class="btn small" data-copy="linkYellow">Copy</button>
+            </div>
+            <label>Invite Green (Player 4)</label>
+            <div class="copy-row">
+              <input id="linkGreen" type="text" readonly />
+              <button class="btn small" data-copy="linkGreen">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Async Turn Link</h2>
+        <p class="hint">Every move is encoded in this URL so players can also take turns asynchronously.</p>
+        <div class="copy-row">
+          <input id="turnLink" type="text" readonly />
+          <button class="btn small" data-copy="turnLink">Copy</button>
+        </div>
+        <div class="btn-row" style="margin-top: 10px;">
+          <button id="btnNewGame" class="btn">Reset Match</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Move History</h2>
+        <ol id="moveList" class="move-list"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

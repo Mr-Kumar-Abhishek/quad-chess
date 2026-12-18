@@ -1,0 +1,13 @@
+[package]
+name = "quad-chess-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "WebAssembly C-ABI bindings for quad-chess-core"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+quad-chess-core = { path = "../quad-chess-core" }

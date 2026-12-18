@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - name: Run Rust workspace unit tests
+        run: cargo test --workspace
+      - name: Verify minimum TDD test count
+        run: |
+          COUNT=$(cargo test --workspace -- --list | grep -c ': test$' || true)
+          echo "Total TDD unit tests: $COUNT"
+          test "$COUNT" -ge 18
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Build WASM release binary
+        run: cargo build -p quad-chess-wasm --target wasm32-unknown-unknown --release
+      - name: Verify WASM artifact
+        run: test -s target/wasm32-unknown-unknown/release/quad_chess_wasm.wasm
